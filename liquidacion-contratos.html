@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Liquidación de Contratos Estatales · Colombia</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="liquidacion-contratos.css">
+
+</head>
+<body>
+<!-- Custom cursor -->
+<div class="cursor" id="cursor"></div>
+
+<!-- Progress bar -->
+<div id="progress-bar" style="width:0%"></div>
+
+<!-- Nav dots -->
+<nav id="side-nav"></nav>
+
+<!-- Scroll hint -->
+<div class="scroll-hint" id="scroll-hint">
+  <span>Desplaza</span>
+  <div class="scroll-arrow"></div>
+</div>
+
+<!-- Particles -->
+<div id="particles"></div>
+
+<!-- Modal -->
+<div class="modal-overlay" id="modal">
+  <div class="modal-box">
+    <button class="modal-close" id="modal-close">✕</button>
+    <div class="modal-tag" id="modal-tag"></div>
+    <div class="modal-title" id="modal-title"></div>
+    <div class="modal-body" id="modal-body"></div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════ -->
+<!-- SLIDE 1: PORTADA -->
+<!-- ════════════════════════════════════════════ -->
+<section class="slide" id="slide-1" data-label="Portada">
+  <div class="geo-bg">
+    <svg width="600" height="600" style="top:-100px;right:-150px;opacity:.04">
+      <circle cx="300" cy="300" r="280" fill="none" stroke="#C9921A" stroke-width="1"/>
+      <circle cx="300" cy="300" r="220" fill="none" stroke="#C9921A" stroke-width="1"/>
+      <circle cx="300" cy="300" r="160" fill="none" stroke="#C9921A" stroke-width="1"/>
+      <line x1="20" y1="300" x2="580" y2="300" stroke="#C9921A" stroke-width=".5"/>
+      <line x1="300" y1="20" x2="300" y2="580" stroke="#C9921A" stroke-width=".5"/>
+    </svg>
+  </div>
+
+  <div class="portada-grid">
+    <!-- LEFT -->
+    <div class="portada-left">
+      <div class="portada-badge reveal d1">⚖ República de Colombia · Contratación Estatal</div>
+
+      <div class="escudo-wrapper reveal d2">
+        <div class="escudo-ring"></div>
+        <div class="escudo-ring-2"></div>
+        <div class="escudo-inner">🏛️</div>
+      </div>
+
+      <div class="reveal d3">
+        <div class="portada-title">
+          Liquidación de<br>
+          <span>Contratos</span><br>
+          Estatales
+        </div>
+      </div>
+
+      <p class="portada-subtitle reveal d4">
+        Guía Integral y Jurisprudencial del proceso de cierre contractual en la contratación pública colombiana, basada en normativa vigente y criterios del Consejo de Estado.
+      </p>
+
+      <div class="law-tags reveal d5">
+        <span class="law-tag gold">Ley 80/1993</span>
+        <span class="law-tag teal">Ley 1150/2007</span>
+        <span class="law-tag green">CPACA 1437/2011</span>
+        <span class="law-tag red">Guía CCE</span>
+      </div>
+    </div>
+
+    <!-- RIGHT: TOC -->
+    <div class="portada-right">
+      <div class="portada-right-title reveal d2">Contenido</div>
+
+      <div class="toc-item reveal d2" onclick="scrollToSlide(2)">
+        <span class="toc-num">01</span>
+        <span class="toc-emoji">📋</span>
+        <span class="toc-label">Concepto de Liquidación</span>
+      </div>
+      <div class="toc-item reveal d3" onclick="scrollToSlide(3)">
+        <span class="toc-num">02</span>
+        <span class="toc-emoji">⚖️</span>
+        <span class="toc-label">Clases de Liquidación</span>
+      </div>
+      <div class="toc-item reveal d3" onclick="scrollToSlide(4)">
+        <span class="toc-num">03</span>
+        <span class="toc-emoji">🏗️</span>
+        <span class="toc-label">Ejemplo Práctico — Placa Huella</span>
+      </div>
+      <div class="toc-item reveal d4" onclick="scrollToSlide(5)">
+        <span class="toc-num">04</span>
+        <span class="toc-emoji">🔨</span>
+        <span class="toc-label">Jurisprudencia Relevante</span>
+      </div>
+      <div class="toc-item reveal d4" onclick="scrollToSlide(6)">
+        <span class="toc-num">05</span>
+        <span class="toc-emoji">📄</span>
+        <span class="toc-label">Resumen de Sentencias</span>
+      </div>
+      <div class="toc-item reveal d5" onclick="scrollToSlide(7)">
+        <span class="toc-num">06</span>
+        <span class="toc-emoji">✅</span>
+        <span class="toc-label">Importancia y Beneficios</span>
+      </div>
+      <div class="toc-item reveal d5" onclick="scrollToSlide(8)">
+        <span class="toc-num">07</span>
+        <span class="toc-emoji">🏛️</span>
+        <span class="toc-label">Marco Normativo y Constitucional</span>
+      </div>
+      <div class="toc-item reveal d6" onclick="scrollToSlide(9)">
+        <span class="toc-num">08</span>
+        <span class="toc-emoji">🎯</span>
+        <span class="toc-label">Conclusión</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════ -->
+<!-- SLIDE 2: CONCEPTO -->
+<!-- ════════════════════════════════════════════ -->
+<section class="slide" id="slide-2" data-label="Concepto">
+  <div class="geo-bg">
+    <svg width="400" height="400" style="bottom:-80px;left:-80px;opacity:.03">
+      <polygon points="200,10 390,390 10,390" fill="none" stroke="#C9921A" stroke-width="1"/>
+      <polygon points="200,60 340,370 60,370" fill="none" stroke="#C9921A" stroke-width=".5"/>
+    </svg>
+  </div>
+  <div style="max-width:1100px;width:100%">
+    <div class="section-header reveal">
+      <span class="section-num">01 / SECCIÓN</span>
+      <h2 class="section-title">Concepto</h2>
+      <div class="section-line"></div>
+    </div>
+
+    <div class="concepto-wrapper">
+      <div class="concepto-left">
+        <div class="def-card reveal-left d1">
+          <div class="def-card-label">Definición jurídica</div>
+          <p>La liquidación es la <strong>etapa del proceso de contratación estatal</strong> en la cual las partes revisan la ejecución de las prestaciones a su cargo, realizan los <strong>ajustes, revisiones y reconocimientos económicos</strong> a que haya lugar y se declaran a <strong>paz y salvo</strong>.</p>
+        </div>
+
+        <div class="highlight-box reveal-left d2">
+          <span class="icon">🔍</span>
+          <p>En esencia, es un <strong>"corte de cuentas"</strong> que busca determinar si las obligaciones se cumplieron y si existen saldos pendientes entre las partes.</p>
+        </div>
+
+        <div class="def-card reveal-left d3" style="background:rgba(201,146,26,.06);border-color:rgba(201,146,26,.2);">
+          <div class="def-card-label">Naturaleza jurídica</div>
+          <p>La liquidación bilateral es un <strong>negocio jurídico</strong> que goza de <strong>presunción de legalidad</strong> y solo puede ser anulada si se demuestra un vicio del consentimiento: error, fuerza o dolo. — <em>Sentencia 16371, Consejo de Estado</em></p>
+        </div>
+      </div>
+
+      <div class="concepto-right">
+        <p class="reveal" style="font-size:12px;letter-spacing:2px;text-transform:uppercase;font-family:'DM Mono',monospace;color:var(--gold);opacity:.8;margin-bottom:8px;">TRES PILARES ESENCIALES</p>
+
+        <div class="pilar verde reveal d1" onclick="openModal('Revisión de Prestaciones','Pilar 1','El proceso de liquidación implica una revisión exhaustiva de todas las prestaciones ejecutadas por ambas partes durante la vigencia del contrato. Se verifican las cantidades de obra, los bienes entregados, los servicios prestados y su correspondencia con lo pactado inicialmente.')">
+          <span class="pilar-icon">📋</span>
+          <div class="pilar-content">
+            <div class="pilar-title" style="color:#6edfa8">Revisión de Prestaciones</div>
+            <div class="pilar-desc">Verificación de la ejecución de todas las obligaciones contractuales</div>
+          </div>
+          <span style="margin-left:auto;color:rgba(255,255,255,.3);font-size:18px">›</span>
+        </div>
+
+        <div class="pilar azul reveal d2" onclick="openModal('Ajustes y Reconocimientos','Pilar 2','Se realizan todos los ajustes económicos necesarios: reconocimiento de mayores cantidades de obra, reajuste de precios, pago de intereses de mora, devolución de saldos a favor, reconocimiento de desequilibrios económicos y cualquier otro concepto pendiente de pago.')">
+          <span class="pilar-icon">💰</span>
+          <div class="pilar-content">
+            <div class="pilar-title" style="color:#6ec6d8">Ajustes y Reconocimientos Económicos</div>
+            <div class="pilar-desc">Balances financieros, compensaciones y saldos pendientes</div>
+          </div>
+          <span style="margin-left:auto;color:rgba(255,255,255,.3);font-size:18px">›</span>
+        </div>
+
+        <div class="pilar rojo reveal d3" onclick="openModal('Declaración de Paz y Salvo','Pilar 3','Las partes se declaran mutuamente a paz y salvo de todas las obligaciones derivadas del contrato. Esta declaración es definitiva: si el contratista no registra expresamente sus salvedades al momento de firmar el acta, pierde el derecho a reclamar posteriormente. (Doctrina: "El que calla, otorga" — Sentencia 22090).')">
+          <span class="pilar-icon">🤝</span>
+          <div class="pilar-content">
+            <div class="pilar-title" style="color:#f08080">Declaración de Paz y Salvo</div>
+            <div class="pilar-desc">Cierre definitivo de las obligaciones contractuales</div>
+          </div>
+          <span style="margin-left:auto;color:rgba(255,255,255,.3);font-size:18px">›</span>
+        </div>
+
+        <div class="reveal d4" style="padding:18px 20px;border:1px dashed rgba(201,146,26,.3);border-radius:6px;margin-top:8px;">
+          <p style="font-size:12px;color:var(--lgray);line-height:1.6">
+            ⚠️ <strong style="color:var(--gold2)">Doctrina de las Salvedades:</strong> El contratista que firma el acta sin consignar expresamente sus inconformidades pierde el derecho a reclamarlas judicialmente. (Consejo de Estado, Sentencia 22090 — M.P. Enrique Gil Botero)
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════ -->
+<!-- SLIDE 3: CLASES -->
+<!-- ════════════════════════════════════════════ -->
+<section class="slide" id="slide-3" data-label="Clases">
+  <div style="max-width:1100px;width:100%">
+    <div class="section-header reveal">
+      <span class="section-num">02 / SECCIÓN</span>
+      <h2 class="section-title">Clases de Liquidación</h2>
+      <div class="section-line"></div>
+    </div>
+
+    <div class="clases-grid">
+      <!-- BILATERAL -->
+      <div class="clase-card reveal d1">
+        <div class="clase-header bilateral">
+          <span class="clase-icon">🤝</span>
+          <div class="clase-tipo">Tipo 01</div>
+          <div class="clase-nombre">Bilateral<br>Mutuo Acuerdo</div>
+        </div>
+        <div class="clase-body">
+          <span class="clase-ley">Ley 1150 de 2007 · Art. 11</span>
+          <p class="clase-desc">Es un <strong>negocio jurídico</strong> donde ambas partes acuerdan el estado final del contrato. Requiere la voluntad expresa y concurrente de la entidad contratante y el contratista. Es la forma <strong>preferida</strong> de liquidación, pues refleja el acuerdo voluntario.</p>
+          <div class="clase-plazo verde">
+            <span>📅</span>
+            <span>Plazo: <strong>4 meses</strong> (o el pactado en el contrato)</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- UNILATERAL -->
+      <div class="clase-card reveal d2">
+        <div class="clase-header unilateral">
+          <span class="clase-icon">📜</span>
+          <div class="clase-tipo">Tipo 02</div>
+          <div class="clase-nombre">Unilateral<br>Acto Administrativo</div>
+        </div>
+        <div class="clase-body">
+          <span class="clase-ley">Ley 1150 de 2007 · Art. 11</span>
+          <p class="clase-desc"><strong>Facultad excepcional</strong> de la entidad, ejercida ante la falta de acuerdo o comparecencia del contratista. Se realiza mediante <strong>resolución motivada</strong>, respetando el debido proceso. La aseguradora debe ser citada o se viola su garantía procesal.</p>
+          <div class="clase-plazo teal">
+            <span>📅</span>
+            <span>Plazo: <strong>2 meses</strong> siguientes al vencimiento bilateral</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- JUDICIAL -->
+      <div class="clase-card reveal d3">
+        <div class="clase-header judicial">
+          <span class="clase-icon">⚖️</span>
+          <div class="clase-tipo">Tipo 03</div>
+          <div class="clase-nombre">Judicial<br>Ante el Juez</div>
+        </div>
+        <div class="clase-body">
+          <span class="clase-ley">CPACA · Ley 1437 de 2011</span>
+          <p class="clase-desc">Se acude a la <strong>jurisdicción contencioso-administrativa</strong> cuando no se logró liquidar bilateral ni unilateralmente. Cualquiera de las partes puede incoar la acción contractual ante el <strong>Tribunal Administrativo</strong> competente.</p>
+          <div class="clase-plazo rojo">
+            <span>📅</span>
+            <span>Caducidad: <strong>2 años</strong> para ejercer la acción</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Comparative note -->
+    <div class="reveal d4" style="margin-top:24px;padding:18px 24px;border:1px solid rgba(255,255,255,.08);border-radius:6px;background:rgba(255,255,255,.03);display:flex;gap:20px;align-items:flex-start;max-width:1100px">
+      <span style="font-size:24px;flex-shrink:0">💡</span>
+      <p style="font-size:13px;color:var(--lgray);line-height:1.6">
+        <strong style="color:var(--white)">Orden de prelación:</strong> La ley establece que primero debe agotarse la vía bilateral; solo en su defecto procede la unilateral; y si tampoco esta se realiza, queda abierta la vía judicial. La omisión de liquidación genera responsabilidad patrimonial del Estado (Art. 90, C.P.).
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════ -->
+<!-- SLIDE 4: EJEMPLO PRÁCTICO -->
+<!-- ════════════════════════════════════════════ -->
+<section class="slide" id="slide-4" data-label="Ejemplo">
+  <div style="max-width:1100px;width:100%">
+    <div class="section-header reveal">
+      <span class="section-num">03 / SECCIÓN</span>
+      <h2 class="section-title">Ejemplo Práctico</h2>
+      <div class="section-line"></div>
+    </div>
+
+    <div class="timeline-wrapper">
+      <div class="escenario-box reveal d1">
+        <span class="icon">🏗️</span>
+        <p><strong>Escenario:</strong> Contrato de obra pública para la construcción de una <strong>placa huella</strong> en vía rural. Fecha de terminación: <strong>30 de noviembre</strong>.</p>
+      </div>
+
+      <div class="timeline">
+        <!-- PASO 1 -->
+        <div class="tl-step">
+          <div class="tl-above verde reveal d1">
+            Dic. → 15 Mar.
+          </div>
+          <div class="tl-dot verde reveal d1">✓</div>
+          <div class="tl-card verde reveal d1" onclick="openModal('Liquidación Bilateral','Paso 1 · Bilateral','Las partes (entidad contratante y contratista) revisan las cantidades de obra ejecutadas, contrastan las facturas con las actas de recibo, verifican los pagos realizados y los saldos pendientes. El 15 de marzo, después de revisión exhaustiva, firman el Acta de Liquidación Bilateral. Si el contratista tiene inconformidades sobre pagos o reconocimientos, DEBE consignarlas expresamente en el acta, pues de lo contrario pierde el derecho a reclamarlas (Doctrina de Salvedades).')">
+            <div class="tl-icon">🤝</div>
+            <div class="tl-periodo verde">DIC – MAR</div>
+            <div class="tl-tipo">Liquidación Bilateral</div>
+            <div class="tl-desc">Las partes revisan cantidades de obra, facturas y saldos. Firman el Acta el 15 de marzo.</div>
+          </div>
+        </div>
+
+        <!-- PASO 2 -->
+        <div class="tl-step">
+          <div class="tl-above teal reveal d2">
+            Hasta Mayo
+          </div>
+          <div class="tl-dot teal reveal d2">→</div>
+          <div class="tl-card teal reveal d2" onclick="openModal('Liquidación Unilateral','Paso 2 · Unilateral','Si el contratista no firma el acta bilateral (por desacuerdo o ausencia), la entidad tiene 2 meses desde el vencimiento del plazo bilateral para expedir la resolución de liquidación unilateral. Esta debe estar debidamente motivada, citar a la aseguradora del contratista para que ejerza su derecho de defensa, y ser notificada al contratista. Contra esta resolución proceden los recursos en vía gubernativa.')">
+            <div class="tl-icon">📜</div>
+            <div class="tl-periodo teal">HASTA MAYO</div>
+            <div class="tl-tipo">Liquidación Unilateral</div>
+            <div class="tl-desc">Si el contratista no firma, la entidad expide resolución motivada. Debe citar a la aseguradora.</div>
+          </div>
+        </div>
+
+        <!-- PASO 3 -->
+        <div class="tl-step">
+          <div class="tl-above rojo reveal d3">
+            Hasta 2 años
+          </div>
+          <div class="tl-dot rojo reveal d3">⚖</div>
+          <div class="tl-card rojo reveal d3" onclick="openModal('Liquidación Judicial','Paso 3 · Judicial','Si ninguna de las dos vías anteriores produjo la liquidación, cualquiera de las partes puede demandar ante el Tribunal Administrativo competente del departamento donde se ejecutó el contrato, dentro de los 2 años siguientes al vencimiento del plazo para liquidar unilateralmente (término de caducidad de la acción contractual — Art. 164 CPACA). El juez procederá a hacer la liquidación con base en las pruebas del proceso.')">
+            <div class="tl-icon">⚖️</div>
+            <div class="tl-periodo rojo">HASTA 2 AÑOS</div>
+            <div class="tl-tipo">Liquidación Judicial</div>
+            <div class="tl-desc">Cualquier parte puede demandar ante el Tribunal Administrativo antes de que opere la caducidad.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="reveal d4" style="margin-top:32px;text-align:center;font-size:12px;color:var(--lgray)">
+        💡 Haz clic en cada paso para ver más detalles del proceso
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════ -->
+<!-- SLIDE 5: JURISPRUDENCIA (ACTUALIZADA 2026) -->
+<!-- ════════════════════════════════════════════ -->
+<section class="slide" id="slide-5" data-label="Jurisprudencia">
+  <div style="max-width:1200px;width:100%">
+    <div class="section-header reveal">
+      <span class="section-num">04 / SECCIÓN</span>
+      <h2 class="section-title">Jurisprudencia Relevante</h2>
+      <div class="section-line"></div>
+    </div>
+
+    <div class="juris-grid">
+
+      <!-- ── CARD 1: Exp. 11.101 ── -->
+      <div class="jcard jc1 reveal d1">
+        <div class="jcard-top">
+          <div class="jcard-ref" style="color:#6edfa8">Exp. 11.101 · Consejo de Estado</div>
+          <div class="jcard-title">El Acta como "Negocio Jurídico"</div>
+          <div class="jcard-source">Sección Tercera · Contratación Estatal</div>
+        </div>
+        <div class="jcard-blocks">
+          <div class="jblock concepto">
+            <div class="jblock-label"><span class="dot"></span>Concepto Central</div>
+            <p class="jblock-text">La liquidación bilateral <strong>no es un simple documento administrativo</strong>: es un contrato nuevo (negocio jurídico) que pone fin a la relación anterior y tiene fuerza de ley para las partes.</p>
+          </div>
+          <div class="jblock efecto">
+            <div class="jblock-label"><span class="dot"></span>Efecto Jurídico</div>
+            <p class="jblock-text">Tiene fuerza de <strong>"ley para las partes"</strong>. Al firmarla, se extinguen las obligaciones del contrato original y surge un nuevo vínculo definitivo de paz y salvo.</p>
+          </div>
+          <div class="jblock punto">
+            <div class="jblock-label"><span class="dot"></span>⚡ Punto Clave</div>
+            <p class="jblock-text">Una vez firmada sin reservas, tiene <strong>firmeza absoluta</strong>. No procede demandar después por pagos omitidos, pues el acta surte efectos de <strong>transacción y cosa juzgada</strong>.</p>
+          </div>
+        </div>
+        <div class="jcard-footer">
+          <span class="jcard-year">Consejo de Estado · Sección 3ª</span>
+          <a class="btn-download" href="https://relatoria.colombiacompra.gov.co/wp-content/uploads/2024/04/1656020423453-25000-23-26-000-2003-01227-01_30680.pdf" target="_blank" onclick="handleDownload(event, 'Exp. 11.101', 'https://relatoria.colombiacompra.gov.co/wp-content/uploads/2024/04/1656020423453-25000-23-26-000-2003-01227-01_30680.pdf')">
+            ↓ Descargar PDF
+          </a>
+        </div>
+      </div>
+
+      <!-- ── CARD 2: C-967/12 ── -->
+      <div class="jcard jc2 reveal d2">
+        <div class="jcard-top">
+          <div class="jcard-ref" style="color:#6ec6d8">Sentencia C-967/12 · Corte Constitucional</div>
+          <div class="jcard-title">Contenido y Control de la Liquidación</div>
+          <div class="jcard-source">Corte Constitucional de Colombia · 2012</div>
+        </div>
+        <div class="jcard-blocks">
+          <div class="jblock concepto">
+            <div class="jblock-label"><span class="dot"></span>Concepto Central</div>
+            <p class="jblock-text">La Corte Constitucional analiza qué debe contener el acta para ser válida y cuáles son los órganos competentes para <strong>vigilar e impugnar</strong> la liquidación.</p>
+          </div>
+          <div class="jblock efecto">
+            <div class="jblock-label"><span class="dot"></span>Efecto Jurídico</div>
+            <p class="jblock-text">La liquidación debe ser <strong>integral</strong>: balance técnico, económico y jurídico del contrato. No puede limitarse a declarar un simple paz y salvo sin verificación.</p>
+          </div>
+          <div class="jblock punto">
+            <div class="jblock-label"><span class="dot"></span>⚡ Punto Clave</div>
+            <p class="jblock-text">Aunque el acta declare paz y salvo, <strong>la Contraloría puede revisar el contrato</strong> si detecta daño al patrimonio del Estado. El control fiscal es independiente del acuerdo entre las partes.</p>
+          </div>
+        </div>
+        <div class="jcard-footer">
+          <span class="jcard-year">Corte Constitucional · 2012</span>
+          <a class="btn-download" href="https://www.corteconstitucional.gov.co/relatoria/2012/c-967-12.htm" target="_blank" onclick="handleDownload(event, 'C-967/12', 'https://www.corteconstitucional.gov.co/relatoria/2012/c-967-12.htm')">
+            ↓ Descargar PDF
+          </a>
+        </div>
+      </div>
+
+      <!-- ── CARD 3: Exp. 22501 ── -->
+      <div class="jcard jc3 reveal d3">
+        <div class="jcard-top">
+          <div class="jcard-ref" style="color:var(--gold2)">Exp. 22501 · Consejo de Estado</div>
+          <div class="jcard-title">Naturaleza y Tipos de Liquidación</div>
+          <div class="jcard-source">Sección Tercera · Sentencia de Unificación</div>
+        </div>
+        <div class="jcard-blocks">
+          <div class="jblock concepto">
+            <div class="jblock-label"><span class="dot"></span>Concepto Central</div>
+            <p class="jblock-text">La liquidación es un <strong>"corte de cuentas"</strong> necesario para determinar quién le debe a quién al terminar el contrato y por qué conceptos.</p>
+          </div>
+          <div class="jblock efecto">
+            <div class="jblock-label"><span class="dot"></span>Efecto Jurídico</div>
+            <p class="jblock-text">Clasifica las tres vías de liquidación: <strong>(a) Bilateral</strong> por mutuo acuerdo, <strong>(b) Unilateral</strong> mediante resolución de la entidad, <strong>(c) Judicial</strong> ante el juez del contrato.</p>
+          </div>
+          <div class="jblock punto">
+            <div class="jblock-label"><span class="dot"></span>⚡ Punto Clave</div>
+            <p class="jblock-text">Sentencia base que consolida la liquidación como <strong>etapa obligatoria</strong> en contratos de tracto sucesivo (obras, servicios de larga duración). Su omisión genera responsabilidad.</p>
+          </div>
+        </div>
+        <div class="jcard-footer">
+          <span class="jcard-year">Consejo de Estado · Sección 3ª</span>
+          <a class="btn-download" href="https://www.consejodeestado.gov.co/documentos/boletines/219/11001-03-06-000-2015-00067-00.pdf" target="_blank" onclick="handleDownload(event, 'Exp. 22501', 'https://www.consejodeestado.gov.co/documentos/boletines/219/11001-03-06-000-2015-00067-00.pdf')">
+            ↓ Descargar PDF
+          </a>
+        </div>
+      </div>
+
+      <!-- ── CARD 4: Boletín 2026 ── -->
+      <div class="jcard jc4 reveal d4">
+        <div class="jcard-top">
+          <div class="jcard-ref" style="color:#f08080">Boletín de Jurisprudencia 2026 · C. de Estado</div>
+          <div class="jcard-title">Criterios de Interpretación — Actualidad</div>
+          <div class="jcard-source">Consejo de Estado · Sección Tercera · 2026</div>
+        </div>
+        <div class="jcard-blocks">
+          <div class="jblock concepto">
+            <div class="jblock-label"><span class="dot"></span>Concepto Central</div>
+            <p class="jblock-text">Recopila las decisiones más recientes del Consejo de Estado sobre cómo interpretar las <strong>controversias contractuales</strong> en materia de liquidación hoy en día.</p>
+          </div>
+          <div class="jblock efecto">
+            <div class="jblock-label"><span class="dot"></span>Efecto Jurídico</div>
+            <p class="jblock-text">Actualiza los <strong>criterios de competencia temporal</strong>: la entidad pierde la potestad de liquidar unilateralmente si deja vencer los plazos legales sin actuar.</p>
+          </div>
+          <div class="jblock punto">
+            <div class="jblock-label"><span class="dot"></span>⚡ Punto Clave</div>
+            <p class="jblock-text">Si la entidad deja pasar los plazos y el contratista demanda, la administración <strong>pierde la competencia</strong> para expedir el acto de liquidación. Todo queda en manos del juez.</p>
+          </div>
+        </div>
+        <div class="jcard-footer">
+          <span class="jcard-year">Boletín 2026 · Actualización vigente</span>
+          <a class="btn-download" href="https://www.consejodeestado.gov.co/boletin-de-jurisprudencia/294.pdf" target="_blank" onclick="handleDownload(event, 'Boletín 2026', 'https://www.consejodeestado.gov.co/boletin-de-jurisprudencia/294.pdf')">
+            ↓ Descargar PDF
+          </a>
+        </div>
+      </div>
+
+    </div><!-- /juris-grid -->
+
+    <div class="reveal d5" style="margin-top:20px;text-align:center;font-size:12px;color:var(--lgray)">
+      🔍 Pasa el cursor sobre cada tarjeta para más detalles · 📥 Usa el botón para acceder al documento oficial
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════ -->
+<!-- SLIDE 6: RESUMEN SENTENCIAS -->
+<!-- ════════════════════════════════════════════ -->
+<section class="slide" id="slide-6" data-label="Sentencias">
+  <div style="max-width:1100px;width:100%">
+    <div class="section-header reveal">
+      <span class="section-num">05 / SECCIÓN</span>
+      <h2 class="section-title">Resumen de Sentencias</h2>
+      <div class="section-line"></div>
+    </div>
+
+    <div class="resumen-list">
+      <div class="resumen-item r1 reveal d1">
+        <div class="resumen-num">1</div>
+        <div class="resumen-content">
+          <div class="resumen-title">El Acta como Negocio Jurídico — Exp. 11.101</div>
+          <p class="resumen-text">Esta sentencia establece que la liquidación bilateral <strong>no es un simple trámite administrativo</strong>, sino un negocio jurídico vinculante con fuerza de ley para las partes. Al ser un acuerdo de voluntades destinado a dar por terminada la relación contractual, su firma genera <strong>efectos de cosa juzgada</strong>, lo que impide que los contratistas reclamen posteriormente prestaciones que no fueron incluidas, ya que el acta extingue de forma definitiva las obligaciones recíprocas.</p>
+        </div>
+        <div class="resumen-badge">⚖️</div>
+      </div>
+
+      <div class="resumen-item r2 reveal d2">
+        <div class="resumen-num">2</div>
+        <div class="resumen-content">
+          <div class="resumen-title">Contenido y Control de la Liquidación — C-967/12</div>
+          <p class="resumen-text">La Corte Constitucional define que la liquidación debe ser un <strong>balance integral</strong> que abarque los aspectos técnicos, económicos y jurídicos del contrato para garantizar la protección del tesoro público. El criterio fundamental es que, aunque el acta declare un <strong>"paz y salvo"</strong> entre la entidad y el contratista, dicho documento <strong>no es oponible a los órganos de control fiscal</strong>, permitiendo que la Contraloría revise y determine responsabilidades si encuentra hallazgos patrimoniales posteriores.</p>
+        </div>
+        <div class="resumen-badge">🏛️</div>
+      </div>
+
+      <div class="resumen-item r3 reveal d3">
+        <div class="resumen-num">3</div>
+        <div class="resumen-content">
+          <div class="resumen-title">Naturaleza y Tipos de Liquidación — Exp. 22501</div>
+          <p class="resumen-text">En esta providencia se delimita la liquidación como una <strong>etapa obligatoria de "corte de cuentas"</strong> en los contratos de tracto sucesivo, clasificándola en tres vías: bilateral, unilateral o judicial. El tribunal enfatiza que su propósito es determinar el estado real del cumplimiento de las prestaciones para definir quién es deudor de quién, funcionando como una <strong>garantía de seguridad jurídica</strong> que permite finiquitar el vínculo contractual de manera formal.</p>
+        </div>
+        <div class="resumen-badge">📋</div>
+      </div>
+
+      <div class="resumen-item r4 reveal d4">
+        <div class="resumen-num">4</div>
+        <div class="resumen-content">
+          <div class="resumen-title">Boletín de Jurisprudencia 2026 — Criterios Actuales</div>
+          <p class="resumen-text">Este documento recopila la línea jurisprudencial más reciente del Consejo de Estado, subrayando la <strong>pérdida de competencia de la administración</strong> para liquidar unilateralmente una vez se ha notificado el auto admisorio de una demanda. El criterio vigente refuerza que la facultad de la entidad estatal es temporal y que, ante la inactividad de esta o la falta de acuerdo, <strong>la competencia se traslada exclusivamente al juez</strong> para evitar que el Estado actúe como juez y parte una vez iniciado el litigio.</p>
+        </div>
+        <div class="resumen-badge">🔴</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════ -->
+<!-- SLIDE 7: IMPORTANCIA -->
+<!-- ════════════════════════════════════════════ -->
+<section class="slide" id="slide-7" data-label="Importancia">
+  <div style="max-width:1100px;width:100%">
+    <div class="section-header reveal">
+      <span class="section-num">06 / SECCIÓN</span>
+      <h2 class="section-title">Importancia y Beneficios</h2>
+      <div class="section-line"></div>
+    </div>
+
+    <div class="imp-grid">
+      <div class="imp-left">
+        <div class="imp-main reveal-left d1">
+          <p>La liquidación <strong>no es un simple trámite administrativo</strong>; es la garantía de seguridad jurídica tanto para el Estado como para el particular contratista.</p>
+        </div>
+
+        <div class="imp-aspect reveal-left d2">
+          <span class="imp-aspect-icon">🏛️</span>
+          <div>
+            <div class="imp-aspect-title">Dimensión Técnica</div>
+            <p class="imp-aspect-desc">Permite verificar que lo pagado por el Estado corresponde exactamente a lo recibido, protegiendo el patrimonio público y garantizando la correcta ejecución presupuestal. Es herramienta de control fiscal preventivo.</p>
+          </div>
+        </div>
+
+        <div class="imp-aspect reveal-left d3">
+          <span class="imp-aspect-icon">⚖️</span>
+          <div>
+            <div class="imp-aspect-title">Dimensión Jurídica</div>
+            <p class="imp-aspect-desc">Define el punto de partida para el cómputo del término de caducidad de las acciones judiciales (2 años desde la liquidación o desde cuando debió liquidarse). Libera a las partes de la incertidumbre contractual y fija el estado definitivo de derechos y obligaciones.</p>
+          </div>
+        </div>
+
+        <div class="imp-aspect reveal-left d4">
+          <span class="imp-aspect-icon">📊</span>
+          <div>
+            <div class="imp-aspect-title">Dimensión Presupuestal</div>
+            <p class="imp-aspect-desc">Permite el cierre contable y presupuestal del contrato, liberando los saldos no ejecutados para ser apropiados en otros proyectos prioritarios de la entidad pública.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="imp-right">
+        <div class="imp-right-title reveal">Beneficios clave</div>
+
+        <div class="beneficio b1 reveal d1">
+          <span class="ben-icon">🛡️</span>
+          <div>
+            <div class="ben-title">Seguridad Jurídica</div>
+            <p class="ben-desc">Evita litigios innecesarios y demandas sorpresa años después de ejecutado el contrato. Cierra la ventana de incertidumbre para ambas partes.</p>
+          </div>
+        </div>
+
+        <div class="beneficio b2 reveal d2">
+          <span class="ben-icon">💵</span>
+          <div>
+            <div class="ben-title">Transparencia Financiera</div>
+            <p class="ben-desc">Permite liberar saldos presupuestales no ejecutados que pueden ser reinvertidos en nuevos proyectos de inversión social o infraestructura.</p>
+          </div>
+        </div>
+
+        <div class="beneficio b3 reveal d3">
+          <span class="ben-icon">📄</span>
+          <div>
+            <div class="ben-title">Cierre de Garantías</div>
+            <p class="ben-desc">Define con precisión hasta qué momento responden las pólizas de cumplimiento, de estabilidad de obra, de calidad del servicio y de pago de salarios y prestaciones sociales.</p>
+          </div>
+        </div>
+
+        <div class="reveal d4" style="padding:18px;border:1px dashed rgba(255,255,255,.15);border-radius:6px;margin-top:8px;">
+          <p style="font-size:12px;color:var(--lgray);line-height:1.6">
+            🏛️ <strong style="color:var(--white)">Art. 90 C.P.:</strong> La omisión de liquidación o la liquidación incorrecta puede generar responsabilidad patrimonial del Estado por los perjuicios causados al contratista o a terceros.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════ -->
+<!-- SLIDE 8: MARCO NORMATIVO -->
+<!-- ════════════════════════════════════════════ -->
+<section class="slide" id="slide-8" data-label="Marco Legal">
+  <div style="max-width:1100px;width:100%">
+    <div class="section-header reveal">
+      <span class="section-num">07 / SECCIÓN</span>
+      <h2 class="section-title">Marco Normativo y Constitucional</h2>
+      <div class="section-line"></div>
+    </div>
+
+    <div class="norma-grid">
+      <!-- Left: Constitución -->
+      <div>
+        <div class="norma-col-title reveal">Constitución Política de Colombia</div>
+
+        <div class="art-card a209 reveal d1" onclick="openModal('Artículo 209 · C.P.','Eficacia, Economía y Celeridad','La función administrativa está al servicio de los intereses generales y se desarrolla con fundamento en los principios de eficacia, economía y celeridad. En materia de liquidación de contratos, este artículo obliga a las entidades públicas a cerrar oportunamente sus procesos contractuales. Dejar contratos sin liquidar durante años viola estos principios constitucionales y puede generar responsabilidad disciplinaria para los servidores públicos responsables.')">
+          <div class="art-num">
+            <span class="art-label">ART.</span>
+            <span class="art-number">209</span>
+          </div>
+          <div class="art-body">
+            <div class="art-title">Eficacia, Economía y Celeridad</div>
+            <p class="art-desc">Obliga a las entidades a cerrar sus procesos contractuales oportunamente. Dejar contratos sin liquidar viola estos principios y genera responsabilidad disciplinaria.</p>
+          </div>
+        </div>
+
+        <div class="art-card a29 reveal d2" onclick="openModal('Artículo 29 · C.P.','Debido Proceso','El debido proceso se aplica a toda clase de actuaciones judiciales y administrativas, incluyendo la liquidación unilateral de contratos. La entidad debe: (1) comunicar previamente al contratista su intención de liquidar unilateralmente, (2) darle la oportunidad de presentar observaciones, (3) citar a la aseguradora, (4) expedir el acto administrativo motivado, y (5) notificarlo debidamente. El incumplimiento de este protocolo puede acarrear la nulidad del acto de liquidación.')">
+          <div class="art-num">
+            <span class="art-label">ART.</span>
+            <span class="art-number">29</span>
+          </div>
+          <div class="art-body">
+            <div class="art-title">Debido Proceso</div>
+            <p class="art-desc">Debe respetarse en toda actuación administrativa, especialmente en la liquidación unilateral. Incluye el derecho de contradicción y defensa del contratista y la aseguradora.</p>
+          </div>
+        </div>
+
+        <div class="art-card a90 reveal d3" onclick="openModal('Artículo 90 · C.P.','Responsabilidad Patrimonial del Estado','El Estado responde patrimonialmente por los daños antijurídicos que le sean imputables, causados por la acción o la omisión de las autoridades públicas. En materia contractual, la falta de liquidación o la liquidación errónea puede generar responsabilidad del Estado cuando cause perjuicios al contratista: costos financieros por capital inmovilizado, pérdida de oportunidades de negocio, o daños derivados del no reconocimiento de obligaciones a cargo de la entidad.')">
+          <div class="art-num">
+            <span class="art-label">ART.</span>
+            <span class="art-number">90</span>
+          </div>
+          <div class="art-body">
+            <div class="art-title">Responsabilidad del Estado</div>
+            <p class="art-desc">Responsabilidad patrimonial por falta de liquidación o liquidación errónea que cause perjuicios al contratista o a terceros interesados.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Leyes -->
+      <div>
+        <div class="norma-col-title reveal">Resumen Normativo</div>
+
+        <div class="ley-card l1 reveal d1" onclick="openModal('Ley 80 de 1993','Estatuto General de Contratación de la Administración Pública','Marco general que regula la contratación estatal en Colombia. Establece los principios rectores (transparencia, economía, responsabilidad), las modalidades de selección, los derechos y deberes de las partes, y las normas generales sobre liquidación. Aunque la Ley 1150 de 2007 detalló los plazos específicos, la Ley 80 sigue siendo la columna vertebral del sistema de contratación pública.')">
+          <div class="ley-nombre">Ley 80 de 1993</div>
+          <p class="ley-desc">Estatuto General de Contratación de la Administración Pública. Marco general y principios rectores de la contratación estatal colombiana.</p>
+        </div>
+
+        <div class="ley-card l2 reveal d2" onclick="openModal('Ley 1150 de 2007','Medidas para la eficiencia y transparencia en la contratación pública','Esta ley introdujo reformas sustanciales al sistema de contratación, entre ellas la regulación específica de los plazos para liquidar contratos estatales: 4 meses para la bilateral (o el pactado), 2 meses para la unilateral. También estableció la obligación de publicar los contratos en el SECOP y fortaleció los mecanismos de transparencia. Es la norma de referencia directa para los plazos y el procedimiento de liquidación.')">
+          <div class="ley-nombre">Ley 1150 de 2007</div>
+          <p class="ley-desc">Reglas específicas de plazos y procedimiento de liquidación. Establece los 4 meses para bilateral y 2 meses para la unilateral.</p>
+        </div>
+
+        <div class="ley-card l3 reveal d3" onclick="openModal('CPACA · Ley 1437 de 2011','Código de Procedimiento Administrativo y de lo Contencioso Administrativo','Regula el proceso contencioso-administrativo ante los tribunales y el Consejo de Estado. En materia contractual, establece el medio de control de controversias contractuales (Art. 141), el término de caducidad de 2 años para ejercerlo, y las reglas procesales para la liquidación judicial de contratos. También regula los recursos en vía gubernativa contra los actos de liquidación unilateral.')">
+          <div class="ley-nombre">CPACA · Ley 1437 de 2011</div>
+          <p class="ley-desc">Código de Procedimiento Administrativo. Regula el medio de control de controversias contractuales y la liquidación judicial ante la jurisdicción contencioso-administrativa.</p>
+        </div>
+
+        <div class="ley-card l4 reveal d4" onclick="openModal('Guía G-LPC-01 · Colombia Compra Eficiente','Estándar técnico y procedimental','Colombia Compra Eficiente (CCE) es la Agencia Nacional de Contratación Pública de Colombia. Su Guía G-LPC-01 establece el estándar técnico y procedimental para el proceso de liquidación de contratos, incluyendo modelos de actas, listas de chequeo, procedimientos para el manejo de salvedades, y orientaciones sobre el cierre de garantías. Aunque no tiene carácter normativo obligatorio, es el referente de buenas prácticas adoptado por las entidades públicas.')">
+          <div class="ley-nombre">Guía G-LPC-01 · CCE</div>
+          <p class="ley-desc">Estándar técnico de Colombia Compra Eficiente. Modelos de actas, listas de chequeo y buenas prácticas para el proceso de liquidación.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════ -->
+<!-- SLIDE 9: CONCLUSIÓN -->
+<!-- ════════════════════════════════════════════ -->
+<section class="slide" id="slide-9" data-label="Conclusión">
+  <div class="geo-bg">
+    <svg width="500" height="500" style="top:50%;left:50%;transform:translate(-50%,-50%);opacity:.04">
+      <circle cx="250" cy="250" r="240" fill="none" stroke="#C9921A" stroke-width="1"/>
+      <circle cx="250" cy="250" r="180" fill="none" stroke="#C9921A" stroke-width="1"/>
+      <circle cx="250" cy="250" r="120" fill="none" stroke="#C9921A" stroke-width="1"/>
+      <circle cx="250" cy="250" r="60" fill="none" stroke="#C9921A" stroke-width="1"/>
+    </svg>
+  </div>
+
+  <div class="conclusion-inner">
+    <div class="section-header reveal" style="justify-content:center;text-align:center;flex-direction:column;gap:12px">
+      <h2 class="section-title reveal">Conclusión</h2>
+      <div class="section-line" style="width:120px;margin:0 auto"></div>
+    </div>
+
+    <div class="conclusion-quote reveal d1">
+      La liquidación <span>no es un simple trámite administrativo</span>; es la garantía de seguridad jurídica tanto para el Estado como para el particular. Define el punto de partida para la caducidad de las acciones judiciales y <span>libera a las partes de la incertidumbre contractual</span>.
+    </div>
+
+    <div class="conclusion-cards">
+      <div class="conc-card reveal d1">
+        <div class="conc-icon">⚖️</div>
+        <p class="conc-text">Define el punto de partida para la caducidad de acciones judiciales</p>
+      </div>
+      <div class="conc-card reveal d2">
+        <div class="conc-icon">🏛️</div>
+        <p class="conc-text">Garantiza la transparencia en el uso del patrimonio público colombiano</p>
+      </div>
+      <div class="conc-card reveal d3">
+        <div class="conc-icon">🤝</div>
+        <p class="conc-text">Libera a las partes de la incertidumbre contractual indefinida</p>
+      </div>
+      <div class="conc-card reveal d4">
+        <div class="conc-icon">🛡️</div>
+        <p class="conc-text">Cierra garantías y define el alcance de pólizas de cumplimiento</p>
+      </div>
+    </div>
+
+    <div class="normas-footer reveal d5">
+      <span class="norma-chip">Ley 80/1993</span>
+      <span class="norma-chip">Ley 1150/2007</span>
+      <span class="norma-chip">CPACA 1437/2011</span>
+      <span class="norma-chip">Guía G-LPC-01 CCE</span>
+      <span class="norma-chip">Art. 209 C.P.</span>
+      <span class="norma-chip">Art. 29 C.P.</span>
+      <span class="norma-chip">Art. 90 C.P.</span>
+    </div>
+
+    <p class="footer-brand reveal d6">⚖ República de Colombia · Contratación Estatal</p>
+  </div>
+</section>
+
+<script src="liquidacion-contratos.js"></script>
+</body>
+</html>
